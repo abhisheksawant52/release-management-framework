@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "relman"
+version = "0.1.0"
+description = "Release automation: semantic versioning, changelog, and release notes from Conventional Commits"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Abhishek Sawant" }]
+keywords = ["release", "semver", "changelog", "conventional-commits", "cli"]
+dependencies = [
+    "click>=8.1",
+    "packaging>=23.0",
+    "pydantic>=2.5",
+    "pydantic-settings>=2.1",
+    "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5", "black>=24.0", "pre-commit>=3.7"]
+
+[project.scripts]
+relman = "relman.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/abhisheksawant52/release-management-framework"
+Issues = "https://github.com/abhisheksawant52/release-management-framework/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+pythonpath = ["src"]

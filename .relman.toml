@@ -1,0 +1,20 @@
+# relman configuration. All keys are optional and fall back to built-in
+# defaults. Environment variables prefixed with RELMAN_ override these values.
+
+[relman]
+repo_path = "."
+tag_prefix = "v"
+initial_version = "0.0.0"
+changelog_file = "CHANGELOG.md"
+release_branch = "main"
+allowed_types = [
+    "feat",
+    "fix",
+    "perf",
+    "refactor",
+    "docs",
+    "test",
+    "build",
+    "ci",
+    "chore",
+]
